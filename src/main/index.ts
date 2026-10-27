@@ -18,6 +18,7 @@ import { dropVoice, setupVoice } from './voice'
 import { dropInboxBrand, setupInbox } from './inbox'
 import { setupReuse } from './reuse'
 import { dropBrandPhone, setupEmulator } from './emulator'
+import { setupEditor } from './editor'
 
 const PARTITION_PREFIX = 'persist:brand-'
 
@@ -195,6 +196,7 @@ void app.whenReady().then(() => {
   setupPosting()
   setupMedia()
   setupReuse()
+  setupEditor()
   createWindow()
   void setupUpdater()
   app.on('activate', () => {
