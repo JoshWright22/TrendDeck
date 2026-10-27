@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { ChatCard } from '@shared/cards'
 import CraftEmbed from './CraftEmbed'
+import CraftJobCard from './CraftJobCard'
 import { BrandFileCard, RuleCard } from './MemoryCards'
 import ObsCard from './ObsCard'
 import ScriptCard from './ScriptCard'
@@ -34,6 +35,8 @@ function Card({ c, a }: { c: ChatCard; a: CardActions }): ReactNode {
       return <BrandFileCard card={c} a={a} />
     case 'obs':
       return <ObsCard card={c} a={a} />
+    case 'craft-job':
+      return <CraftJobCard card={c} a={a} />
   }
 }
 
