@@ -11,6 +11,7 @@ import { dropAnalytics, setupAnalytics } from './analytics'
 import { dropPostingBrand, setupPosting } from './posting'
 import { dropMedia, setupMedia } from './media'
 import { setupMcp } from './mcp'
+import { dropGatewayBrand, setupGateway } from './gateway'
 import { forgetBrand } from './mcp/state'
 import { forgetBrandLogins, setupVault } from './vault'
 import { dropChats, setupAgents, stopBrand } from './agents'
@@ -18,6 +19,7 @@ import { dropVoice, setupVoice } from './voice'
 import { dropInboxBrand, setupInbox } from './inbox'
 import { setupReuse } from './reuse'
 import { dropBrandPhone, setupEmulator } from './emulator'
+import { setupWorkspace } from './workspace'
 
 const PARTITION_PREFIX = 'persist:brand-'
 
@@ -176,17 +178,20 @@ ipcMain.handle('brand:clear-session', async (_event, brandId: unknown) => {
   await dropVoice(brandId)
   await dropInboxBrand(brandId)
   await dropBrandPhone(brandId)
+  await dropGatewayBrand(brandId)
 })
 
 setupTrends()
 setupAnalytics()
 setupMcp()
+setupGateway()
 setupVault()
 setupAgents()
 setupVoice()
 setupHiddenSites(syncMute)
 setupInbox()
 setupEmulator()
+setupWorkspace()
 
 void app.whenReady().then(() => {
   app.userAgentFallback = plainUserAgent()
