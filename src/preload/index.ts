@@ -7,6 +7,7 @@ import type { VaultApi } from '@shared/vault'
 import { chatApi } from './chat'
 import { inboxApi } from './inbox'
 import { emulatorApi } from './emulator'
+import './gateway'
 
 const api: TrendDeckApi = {
   platform: process.platform,
